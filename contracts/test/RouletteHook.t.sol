@@ -148,6 +148,24 @@ contract RouletteHookTest is Test, Deployers {
         assertGt(surviveCount, 0, "no survives in 60 rolls");
     }
 
+    function test_LPReceivesFees() public {
+        _initPool();
+
+        // 100 Safe swaps alternating direction
+        for (uint256 i = 0; i < 100; i++) {
+            vm.recordLogs();
+            _swapDir(i % 2 == 0, abi.encode(false));
+        }
+
+        // Settle accrued LP fees by calling modifyLiquidity with delta=0
+        BalanceDelta delta = modifyLiquidityRouter.modifyLiquidity(
+            pk,
+            IPoolManager.ModifyLiquidityParams({tickLower: -120, tickUpper: 120, liquidityDelta: 0, salt: bytes32(0)}),
+            ""
+        );
+        assertTrue(delta.amount0() > 0 || delta.amount1() > 0, "no LP fees accrued");
+    }
+
     function test_RiskyEV_ApproxEqualsSafe() public {
         _initPool();
         bytes memory hookData = abi.encode(true);
