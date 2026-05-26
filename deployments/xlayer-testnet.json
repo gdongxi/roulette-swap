@@ -1,0 +1,19 @@
+{
+  "chainId": 0,
+  "rpcUrl": "https://testrpc.xlayer.tech",
+  "explorer": "https://www.oklink.com/x-layer-testnet",
+  "poolManager": "0x0000000000000000000000000000000000000000",
+  "rouletteHook": "0x0000000000000000000000000000000000000000",
+  "token0": "0x0000000000000000000000000000000000000000",
+  "token1": "0x0000000000000000000000000000000000000000",
+  "swapRouter": "0x0000000000000000000000000000000000000000",
+  "modifyRouter": "0x0000000000000000000000000000000000000000",
+  "poolKey": {
+    "currency0": "0x0000000000000000000000000000000000000000",
+    "currency1": "0x0000000000000000000000000000000000000000",
+    "fee": 8388608,
+    "tickSpacing": 60,
+    "hooks": "0x0000000000000000000000000000000000000000"
+  },
+  "_note": "Fill these in with the DEPLOYMENT_SUMMARY block from `forge script script/Deploy.s.sol --rpc-url ... --broadcast` output. The frontend reads from this file."
+}

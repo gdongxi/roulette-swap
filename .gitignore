@@ -15,3 +15,6 @@ frontend/out/
 .env.local
 .env.*.local
 *.log
+
+# npm logs
+npm-debug.log*
