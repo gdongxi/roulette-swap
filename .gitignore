@@ -1,0 +1,17 @@
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+# contracts/lib/ is tracked via git submodules (.gitmodules)
+
+# Next.js
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+
+# Misc
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.log
