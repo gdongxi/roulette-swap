@@ -45,6 +45,44 @@ contract RouletteHook is BaseHook {
         return BaseHook.beforeInitialize.selector;
     }
 
+    function _decodeRisky(bytes calldata hookData) internal pure returns (bool risky) {
+        if (hookData.length != 32) return false;
+        risky = abi.decode(hookData, (bool));
+    }
+
+    function _roll(address swapper) internal returns (uint256 outcome) {
+        unchecked {
+            ++_nonce;
+        }
+        outcome = uint256(keccak256(abi.encode(block.prevrandao, block.number, swapper, _nonce))) % ROLL_RANGE;
+    }
+
+    function _beforeSwap(
+        address sender,
+        PoolKey calldata key,
+        IPoolManager.SwapParams calldata params,
+        bytes calldata hookData
+    ) internal override returns (bytes4, BeforeSwapDelta, uint24) {
+        bool risky = _decodeRisky(hookData);
+        bool bust = false;
+        uint24 feePips;
+
+        if (risky) {
+            if (_roll(sender) == BUST_OUTCOME) {
+                feePips = FEE_BUST_PIPS;
+                bust = true;
+            } else {
+                feePips = FEE_SURVIVE_PIPS;
+            }
+        } else {
+            feePips = FEE_SAFE_PIPS;
+        }
+
+        emit RouletteResult(sender, key.toId(), risky, bust, params.amountSpecified, feePips);
+
+        return (BaseHook.beforeSwap.selector, BeforeSwapDeltaLibrary.ZERO_DELTA, feePips | LPFeeLibrary.OVERRIDE_FEE_FLAG);
+    }
+
     function getHookPermissions() public pure override returns (Hooks.Permissions memory) {
         return Hooks.Permissions({
             beforeInitialize: true,
