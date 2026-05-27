@@ -2,8 +2,10 @@
 
 import { useBlockNumber } from 'wagmi';
 import { addresses, chainInfo, isUnconfigured } from '@/lib/contracts';
+import { useT } from '@/lib/i18n';
 
 export function PoolStats() {
+  const t = useT();
   const { data: block } = useBlockNumber({ watch: true });
 
   if (isUnconfigured) {
@@ -54,8 +56,8 @@ export function PoolStats() {
             animation: 'pulse 2s ease-in-out infinite',
           }}
         />
-        <span style={{ color: 'var(--text)', fontWeight: 600 }}>Live</span>
-        <span>on X Layer Testnet</span>
+        <span style={{ color: 'var(--text)', fontWeight: 600 }}>{t('live')}</span>
+        <span>{t('live_on')}</span>
       </div>
       <div style={{ display: 'flex', gap: 14, fontFamily: 'monospace' }}>
         <span title="Hook contract">

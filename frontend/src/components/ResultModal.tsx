@@ -1,6 +1,7 @@
 'use client';
 
 import { Dice, type DiceKind } from './Dice';
+import { useT } from '@/lib/i18n';
 
 export type Result = { risky: boolean; bust: boolean; feePips: number };
 
@@ -9,25 +10,29 @@ function resultKind(r: Result): DiceKind {
   return r.bust ? 'bust' : 'survive';
 }
 
-function resultTitle(kind: DiceKind, feePips: number): string {
-  const bps = (feePips / 100).toFixed(2);
-  if (kind === 'safe') return `Safe swap — ${bps} bps`;
-  if (kind === 'survive') return `You survived! ${bps} bps`;
-  return `Bust 💀 ${bps} bps`;
-}
-
 function tweetText(kind: DiceKind, feePips: number): string {
   const bps = (feePips / 100).toFixed(2);
-  if (kind === 'bust') return `I just paid ${bps} bps on a Risky swap via @XLayerOfficial RouletteSwap 💀\n\nPick your fee. Or pick your luck.`;
-  if (kind === 'survive') return `Just took home a ${bps} bps Risky swap on @XLayerOfficial RouletteSwap 🎰\n\nPick your fee. Or pick your luck.`;
+  if (kind === 'bust')
+    return `I just paid ${bps} bps on a Risky swap via @XLayerOfficial RouletteSwap 💀\n\nPick your fee. Or pick your luck.`;
+  if (kind === 'survive')
+    return `Just took home a ${bps} bps Risky swap on @XLayerOfficial RouletteSwap 🎰\n\nPick your fee. Or pick your luck.`;
   return `Safe-swapped on @XLayerOfficial RouletteSwap (${bps} bps).\n\nPick your fee. Or pick your luck.`;
 }
 
 export function ResultModal({ result, onClose }: { result: Result | null; onClose: () => void }) {
+  const t = useT();
   if (!result) return null;
+
   const kind = resultKind(result);
   const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText(kind, result.feePips))}`;
   const accent = kind === 'bust' ? 'var(--bust)' : kind === 'survive' ? 'var(--win)' : 'var(--safe)';
+  const bps = (result.feePips / 100).toFixed(2);
+  const titleText =
+    kind === 'safe'
+      ? `${t('modal_safe_title')} — ${bps} ${t('modal_bps_suffix')}`
+      : kind === 'survive'
+      ? `${t('modal_survive_title')} ${bps} ${t('modal_bps_suffix')}`
+      : `${t('modal_bust_title')} 💀 ${bps} ${t('modal_bps_suffix')}`;
 
   return (
     <div
@@ -45,7 +50,7 @@ export function ResultModal({ result, onClose }: { result: Result | null; onClos
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: 'var(--panel)',
+          background: 'var(--panel-solid)',
           border: `1px solid ${accent}`,
           padding: 32,
           borderRadius: 12,
@@ -54,9 +59,10 @@ export function ResultModal({ result, onClose }: { result: Result | null; onClos
         }}
       >
         <Dice kind={kind} />
-        <h2 style={{ textAlign: 'center', margin: '20px 0 8px', color: accent }}>{resultTitle(kind, result.feePips)}</h2>
+        <h2 style={{ textAlign: 'center', margin: '20px 0 8px', color: accent }}>{titleText}</h2>
         <p style={{ textAlign: 'center', color: 'var(--muted)', margin: '0 0 24px', fontSize: 12 }}>
-          Fee paid to LP: <code>{result.feePips}</code> pips ({(result.feePips / 100).toFixed(2)} bps)
+          {t('modal_fee_label')} <code>{result.feePips}</code> {t('modal_pips_suffix')} (
+          {bps} {t('modal_bps_suffix')})
         </p>
         <div style={{ display: 'flex', gap: 8 }}>
           <a
@@ -74,21 +80,21 @@ export function ResultModal({ result, onClose }: { result: Result | null; onClos
               fontWeight: 600,
             }}
           >
-            Share on X
+            {t('share_on_x')}
           </a>
           <button
             onClick={onClose}
             style={{
               flex: 1,
               padding: 12,
-              background: 'var(--panel)',
+              background: 'var(--panel-solid)',
               color: 'var(--text)',
               border: `1px solid var(--border)`,
               borderRadius: 8,
               cursor: 'pointer',
             }}
           >
-            Close
+            {t('close')}
           </button>
         </div>
       </div>

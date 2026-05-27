@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { useAccount, useConnect, useDisconnect } from 'wagmi';
+import { useT } from '@/lib/i18n';
 
 export function ConnectButton() {
+  const t = useT();
   const { address, isConnected } = useAccount();
   const { connectors, connect, isPending } = useConnect();
   const { disconnect } = useDisconnect();
@@ -25,7 +27,7 @@ export function ConnectButton() {
           opacity: 0.5,
         }}
       >
-        Connect Wallet
+        {t('connect_wallet')}
       </button>
     );
   }
@@ -45,7 +47,7 @@ export function ConnectButton() {
           fontFamily: 'monospace',
         }}
       >
-        {address.slice(0, 6)}…{address.slice(-4)} · disconnect
+        {address.slice(0, 6)}…{address.slice(-4)} · {t('disconnect')}
       </button>
     );
   }
@@ -65,7 +67,7 @@ export function ConnectButton() {
         fontWeight: 600,
       }}
     >
-      {isPending ? 'Connecting…' : 'Connect Wallet'}
+      {isPending ? t('connecting') : t('connect_wallet')}
     </button>
   );
 }

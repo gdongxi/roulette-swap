@@ -5,12 +5,14 @@ import { parseEther, decodeEventLog, type Log, type Abi } from 'viem';
 import { useAccount, useReadContract, useWriteContract, usePublicClient } from 'wagmi';
 import { addresses, abis, poolKey, isUnconfigured } from '@/lib/contracts';
 import { encodeHookData } from '@/lib/hookData';
+import { useT } from '@/lib/i18n';
 import { ResultModal, type Result } from './ResultModal';
 
 const MIN_SQRT_PRICE_LIMIT = BigInt('4295128740'); // TickMath.MIN_SQRT_PRICE + 1
 const MAX_SQRT_PRICE_LIMIT = BigInt('1461446703485210103287273052203988822378723970341');
 
 export function SwapPanel({ risky }: { risky: boolean }) {
+  const t = useT();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -155,7 +157,7 @@ export function SwapPanel({ risky }: { risky: boolean }) {
       >
         {!address && (
           <div style={{ color: 'var(--muted)', textAlign: 'center', padding: '24px 0' }}>
-            👋 Connect a wallet to start
+            {t('empty_state')}
           </div>
         )}
         {address && (
@@ -166,8 +168,8 @@ export function SwapPanel({ risky }: { risky: boolean }) {
             </div>
 
             <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
-              <button onClick={mint} disabled={isPending || isUnconfigured} style={btn()}>1. Mint 1000 of each</button>
-              <button onClick={approveAll} disabled={isPending || isUnconfigured} style={btn()}>2. Approve router</button>
+              <button onClick={mint} disabled={isPending || isUnconfigured} style={btn()}>{t('mint_btn')}</button>
+              <button onClick={approveAll} disabled={isPending || isUnconfigured} style={btn()}>{t('approve_btn')}</button>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, marginBottom: 12, alignItems: 'center' }}>
@@ -217,7 +219,7 @@ export function SwapPanel({ risky }: { risky: boolean }) {
                 opacity: isPending ? 0.6 : 1,
               }}
             >
-              {isPending ? '⏳ Pending…' : risky ? '🎰 Risky Swap' : '🛡️ Safe Swap'}
+              {isPending ? t('swap_pending') : risky ? t('swap_risky') : t('swap_safe')}
             </button>
 
             {error && (

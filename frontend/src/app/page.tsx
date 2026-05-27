@@ -4,11 +4,15 @@ import { ConnectButton } from '@/components/ConnectButton';
 import { useState } from 'react';
 import { SwapPanel } from '@/components/SwapPanel';
 import { PoolStats } from '@/components/PoolStats';
+import { LangToggle } from '@/components/LangToggle';
+import { useT } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
 export default function Home() {
   const [risky, setRisky] = useState(false);
+  const t = useT();
+
   return (
     <main style={{ maxWidth: 560, margin: '40px auto 80px', padding: 24 }}>
       <header
@@ -17,6 +21,8 @@ export default function Home() {
           justifyContent: 'space-between',
           alignItems: 'center',
           marginBottom: 8,
+          gap: 12,
+          flexWrap: 'wrap',
         }}
       >
         <h1
@@ -34,7 +40,10 @@ export default function Home() {
         >
           🎰 RouletteSwap
         </h1>
-        <ConnectButton />
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <LangToggle />
+          <ConnectButton />
+        </div>
       </header>
 
       <p
@@ -46,13 +55,13 @@ export default function Home() {
           letterSpacing: '-0.01em',
         }}
       >
-        Pick your fee. <span style={{ color: 'var(--gold)' }}>Or pick your luck.</span>
+        {t('tagline_pick')}{' '}
+        <span style={{ color: 'var(--gold)' }}>{t('tagline_luck')}</span>
       </p>
       <p style={{ color: 'var(--muted)', fontSize: 13, margin: '0 0 24px' }}>
-        A Uniswap v4 Hook on X Layer where every swap is a coin flip you opt into.
+        {t('sub_one_liner')}
       </p>
 
-      {/* EV math hero card — the actual selling pitch */}
       <div
         style={{
           padding: 16,
@@ -65,13 +74,14 @@ export default function Home() {
         }}
       >
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12, marginBottom: 8 }}>
-          <Stat label="Safe" value="30 bps" sub="100% chance" color="var(--safe)" />
-          <Stat label="Risky · Survive" value="5 bps" sub="5/6 chance" color="var(--win)" />
-          <Stat label="Risky · Bust" value="155 bps" sub="1/6 chance" color="var(--bust)" />
+          <Stat label={t('stat_safe_label')}    value="30 bps"  sub={t('stat_safe_sub')}    color="var(--safe)" />
+          <Stat label={t('stat_survive_label')} value="5 bps"   sub={t('stat_survive_sub')} color="var(--win)" />
+          <Stat label={t('stat_bust_label')}    value="155 bps" sub={t('stat_bust_sub')}    color="var(--bust)" />
         </div>
         <div style={{ fontSize: 12, color: 'var(--muted)', textAlign: 'center', marginTop: 12 }}>
-          E[Safe] = E[Risky] = <b style={{ color: 'var(--gold)' }}>30 bps</b> · LPs are EV-neutral by
-          construction
+          {t('ev_identity_pre')}
+          <b style={{ color: 'var(--gold)' }}>30 bps</b>
+          {t('ev_identity_post')}
         </div>
       </div>
 
@@ -82,16 +92,16 @@ export default function Home() {
           active={!risky}
           accent="var(--safe)"
           onClick={() => setRisky(false)}
-          title="Safe"
-          sub="flat 30 bps"
+          title={t('mode_safe_title')}
+          sub={t('mode_safe_sub')}
           icon="🛡️"
         />
         <ModeButton
           active={risky}
           accent="var(--risky)"
           onClick={() => setRisky(true)}
-          title="Risky"
-          sub="5/6 of 5 bps · 1/6 of 155 bps"
+          title={t('mode_risky_title')}
+          sub={t('mode_risky_sub')}
           icon="🎲"
         />
       </div>
@@ -99,7 +109,7 @@ export default function Home() {
       <SwapPanel risky={risky} />
 
       <footer style={{ marginTop: 32, textAlign: 'center', color: 'var(--muted)', fontSize: 11 }}>
-        Built for the OKX X Layer · Hook the Future hackathon · 2026
+        {t('footer')}
       </footer>
     </main>
   );
