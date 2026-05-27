@@ -1,7 +1,7 @@
 {
   "chainId": 0,
   "rpcUrl": "https://testrpc.xlayer.tech",
-  "explorer": "https://www.oklink.com/x-layer-testnet",
+  "explorer": "https://www.oklink.com/xlayer-test",
   "poolManager": "0x0000000000000000000000000000000000000000",
   "rouletteHook": "0x0000000000000000000000000000000000000000",
   "token0": "0x0000000000000000000000000000000000000000",

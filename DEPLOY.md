@@ -6,10 +6,10 @@
 - X Layer testnet OKB in that wallet (get from faucet)
 
 ## X Layer testnet info
-- Chain id: **1952** (confirm at chainlist.org)
-- RPC: `https://testrpc.xlayer.tech`
-- Explorer: `https://www.oklink.com/x-layer-testnet`
-- Faucet: search "X Layer testnet faucet" in X Layer docs
+- Chain id: **195**
+- RPC: `https://testrpc.xlayer.tech` (备用 `https://xlayertestrpc.okx.com`)
+- Explorer: `https://www.oklink.com/xlayer-test`
+- Faucet: https://www.okx.com/xlayer/faucet
 
 ## Deploy
 
@@ -43,7 +43,7 @@ Copy the `DEPLOYMENT_SUMMARY` block from script output into
 {
   "chainId": 1952,
   "rpcUrl": "https://testrpc.xlayer.tech",
-  "explorer": "https://www.oklink.com/x-layer-testnet",
+  "explorer": "https://www.oklink.com/xlayer-test",
   "poolManager": "0x...",
   "rouletteHook": "0x...",
   "token0": "0x...",

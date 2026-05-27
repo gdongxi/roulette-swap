@@ -34,7 +34,7 @@ LP economics identical. Variance reallocated to opt-in swappers. Verified empiri
 
 > Fill in after running `forge script script/Deploy.s.sol --rpc-url https://testrpc.xlayer.tech --broadcast`.
 
-- Hook: `<address>` · [OKLink](https://www.oklink.com/x-layer-testnet/address/<address>)
+- Hook: `<address>` · [OKLink](https://www.oklink.com/xlayer-test/address/<address>)
 - PoolManager: `<address>`
 - Token0 (rUSD): `<address>`
 - Token1 (rETH): `<address>`
