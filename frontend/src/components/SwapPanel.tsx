@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { parseEther } from 'viem';
 import { useAccount, useReadContract, useWriteContract, useWatchContractEvent } from 'wagmi';
 import { addresses, abis, poolKey, isUnconfigured } from '@/lib/contracts';
@@ -11,7 +11,12 @@ const MIN_SQRT_PRICE_LIMIT = BigInt('4295128740'); // TickMath.MIN_SQRT_PRICE + 
 const MAX_SQRT_PRICE_LIMIT = BigInt('1461446703485210103287273052203988822378723970341');
 
 export function SwapPanel({ risky }: { risky: boolean }) {
-  const { address } = useAccount();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const acc = useAccount();
+  // Defer connected-state reads until after hydration to avoid SSR mismatch.
+  const address = mounted ? acc.address : undefined;
   const { writeContractAsync, isPending } = useWriteContract();
   const [amount, setAmount] = useState('1');
   const [zeroForOne, setZeroForOne] = useState(true);

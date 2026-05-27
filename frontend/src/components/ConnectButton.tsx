@@ -1,11 +1,34 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useAccount, useConnect, useDisconnect } from 'wagmi';
 
 export function ConnectButton() {
   const { address, isConnected } = useAccount();
   const { connectors, connect, isPending } = useConnect();
   const { disconnect } = useDisconnect();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  // Until hydration completes, render the unconnected state so SSR HTML matches.
+  if (!mounted) {
+    return (
+      <button
+        disabled
+        style={{
+          padding: '8px 14px',
+          background: 'var(--safe)',
+          color: '#000',
+          border: 'none',
+          borderRadius: 8,
+          fontWeight: 600,
+          opacity: 0.5,
+        }}
+      >
+        Connect Wallet
+      </button>
+    );
+  }
 
   if (isConnected && address) {
     return (
