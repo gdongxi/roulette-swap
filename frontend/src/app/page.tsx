@@ -4,6 +4,7 @@ import { ConnectButton } from '@/components/ConnectButton';
 import { useState } from 'react';
 import { SwapPanel } from '@/components/SwapPanel';
 import { PoolStats } from '@/components/PoolStats';
+import { ScoreBoard } from '@/components/ScoreBoard';
 import { LangToggle } from '@/components/LangToggle';
 import { useT } from '@/lib/i18n';
 
@@ -86,6 +87,7 @@ export default function Home() {
       </div>
 
       <PoolStats />
+      <ScoreBoard />
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 16 }}>
         <ModeButton

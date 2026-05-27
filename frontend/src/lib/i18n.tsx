@@ -68,6 +68,22 @@ const DICT: Dict = {
     en: 'Built for the OKX X Layer · Hook the Future hackathon · 2026',
     zh: '为 OKX X Layer · Hook the Future 黑客松而做 · 2026',
   },
+
+  // Scoreboard
+  sb_empty: {
+    en: 'Make your first swap to start tracking',
+    zh: '完成第一笔 swap 开启战绩追踪',
+  },
+  sb_title:           { en: 'Beat the House',         zh: '挑战庄家' },
+  sb_reset:           { en: 'Reset',                  zh: '重置' },
+  sb_total:           { en: 'Total',                  zh: '总数' },
+  sb_safe:            { en: 'Safe swaps',             zh: '稳健次数' },
+  sb_risky:           { en: 'Risky swaps',            zh: '冒险次数' },
+  sb_saved_label:     { en: 'You saved',              zh: '净省下' },
+  sb_lost_label:      { en: 'You lost',               zh: '净亏损' },
+  sb_paid:            { en: 'Paid',                   zh: '实付' },
+  sb_counterfactual:  { en: 'If all Safe',            zh: '若全选稳健' },
+  sb_best:            { en: 'best',                   zh: '历史最高' },
 };
 
 type Ctx = { lang: Lang; t: (k: keyof typeof DICT) => string; setLang: (l: Lang) => void };

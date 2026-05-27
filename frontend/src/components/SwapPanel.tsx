@@ -6,6 +6,7 @@ import { useAccount, useReadContract, useWriteContract, usePublicClient } from '
 import { addresses, abis, poolKey, isUnconfigured } from '@/lib/contracts';
 import { encodeHookData } from '@/lib/hookData';
 import { useT } from '@/lib/i18n';
+import { useSessionStats } from '@/lib/sessionStats';
 import { ResultModal, type Result } from './ResultModal';
 
 const MIN_SQRT_PRICE_LIMIT = BigInt('4295128740'); // TickMath.MIN_SQRT_PRICE + 1
@@ -13,6 +14,7 @@ const MAX_SQRT_PRICE_LIMIT = BigInt('1461446703485210103287273052203988822378723
 
 export function SwapPanel({ risky }: { risky: boolean }) {
   const t = useT();
+  const { record } = useSessionStats();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -134,8 +136,10 @@ export function SwapPanel({ risky }: { risky: boolean }) {
       const r = tryExtractResult(receipt.logs as Log[]);
       // eslint-disable-next-line no-console
       console.log('[RouletteSwap] extracted result:', r);
-      if (r) setResult(r);
-      else setError('Swap landed but no RouletteResult event found (check console)');
+      if (r) {
+        setResult(r);
+        record({ risky: r.risky, bust: r.bust, feePips: r.feePips });
+      } else setError('Swap landed but no RouletteResult event found (check console)');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
