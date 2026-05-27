@@ -143,8 +143,21 @@ export function SwapPanel({ risky }: { risky: boolean }) {
 
   return (
     <>
-      <div style={{ padding: 20, background: 'var(--panel)', border: '1px solid var(--border)', borderRadius: 8 }}>
-        {!address && <div style={{ color: 'var(--muted)' }}>Connect a wallet to start.</div>}
+      <div
+        style={{
+          padding: 20,
+          background: 'var(--panel)',
+          border: '1px solid var(--border)',
+          borderRadius: 12,
+          backdropFilter: 'blur(10px)',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+        }}
+      >
+        {!address && (
+          <div style={{ color: 'var(--muted)', textAlign: 'center', padding: '24px 0' }}>
+            👋 Connect a wallet to start
+          </div>
+        )}
         {address && (
           <>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12, fontSize: 12, color: 'var(--muted)' }}>
@@ -186,14 +199,22 @@ export function SwapPanel({ risky }: { risky: boolean }) {
               disabled={isPending || isUnconfigured}
               style={{
                 width: '100%',
-                padding: 16,
-                background: risky ? 'var(--risky)' : 'var(--safe)',
+                padding: 18,
+                background: risky
+                  ? 'linear-gradient(135deg, #ff5555 0%, #ff7755 100%)'
+                  : 'linear-gradient(135deg, #6cf 0%, #4ad 100%)',
                 color: '#000',
                 border: 'none',
-                borderRadius: 10,
-                fontSize: 16,
-                fontWeight: 700,
-                cursor: 'pointer',
+                borderRadius: 12,
+                fontSize: 17,
+                fontWeight: 800,
+                letterSpacing: '0.02em',
+                cursor: isPending ? 'wait' : 'pointer',
+                transition: 'all 200ms',
+                boxShadow: risky
+                  ? '0 8px 24px rgba(255,85,85,0.35), inset 0 1px 0 rgba(255,255,255,0.25)'
+                  : '0 8px 24px rgba(102,204,255,0.35), inset 0 1px 0 rgba(255,255,255,0.25)',
+                opacity: isPending ? 0.6 : 1,
               }}
             >
               {isPending ? '⏳ Pending…' : risky ? '🎰 Risky Swap' : '🛡️ Safe Swap'}

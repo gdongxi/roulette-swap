@@ -19,8 +19,7 @@ export function PoolStats() {
           color: 'var(--risky)',
         }}
       >
-        ⚠️ <b>Deployment not configured.</b> Edit <code>deployments/xlayer-testnet.json</code> with the
-        addresses from <code>forge script Deploy.s.sol</code>.
+        ⚠️ <b>Deployment not configured.</b> Edit <code>deployments/xlayer-testnet.json</code>.
       </div>
     );
   }
@@ -30,23 +29,47 @@ export function PoolStats() {
   return (
     <div
       style={{
-        padding: 12,
+        padding: 14,
         background: 'var(--panel)',
         border: '1px solid var(--border)',
-        borderRadius: 8,
-        marginBottom: 16,
+        borderRadius: 10,
+        marginBottom: 14,
         fontSize: 12,
         color: 'var(--muted)',
+        backdropFilter: 'blur(10px)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12,
       }}
     >
-      <div>
-        Hook:{' '}
-        <a href={`${chainInfo.explorer}/address/${addresses.hook}`} target="_blank" rel="noreferrer">
-          {shortAddr(addresses.hook)}
-        </a>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span
+          style={{
+            display: 'inline-block',
+            width: 8,
+            height: 8,
+            background: 'var(--win)',
+            borderRadius: '50%',
+            animation: 'pulse 2s ease-in-out infinite',
+          }}
+        />
+        <span style={{ color: 'var(--text)', fontWeight: 600 }}>Live</span>
+        <span>on X Layer Testnet</span>
       </div>
-      <div>Chain id: {chainInfo.id}</div>
-      <div>Block: {block?.toString() ?? '—'}</div>
+      <div style={{ display: 'flex', gap: 14, fontFamily: 'monospace' }}>
+        <span title="Hook contract">
+          <a
+            href={`${chainInfo.explorer}/address/${addresses.hook}`}
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: 'var(--safe)' }}
+          >
+            {shortAddr(addresses.hook)}
+          </a>
+        </span>
+        <span>#{block?.toString() ?? '—'}</span>
+      </div>
     </div>
   );
 }

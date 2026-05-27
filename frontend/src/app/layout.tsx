@@ -11,6 +11,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
+        <div className="bg-deco" aria-hidden="true">
+          <span>🎰</span>
+          <span>🎲</span>
+          <span>💀</span>
+          <span>🃏</span>
+        </div>
         <Providers>{children}</Providers>
       </body>
     </html>
