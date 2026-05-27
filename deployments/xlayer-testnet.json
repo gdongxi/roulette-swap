@@ -1,19 +1,18 @@
 {
-  "chainId": 0,
+  "chainId": 1952,
   "rpcUrl": "https://testrpc.xlayer.tech",
   "explorer": "https://www.oklink.com/xlayer-test",
-  "poolManager": "0x0000000000000000000000000000000000000000",
-  "rouletteHook": "0x0000000000000000000000000000000000000000",
-  "token0": "0x0000000000000000000000000000000000000000",
-  "token1": "0x0000000000000000000000000000000000000000",
-  "swapRouter": "0x0000000000000000000000000000000000000000",
-  "modifyRouter": "0x0000000000000000000000000000000000000000",
+  "poolManager": "0x6E34252Bee3fb0D1A76A5504874C0c7A2d4b9A4a",
+  "rouletteHook": "0x1F85cA21EA2e3FfAC8e3214e5fe2F7B8CA0D2088",
+  "token0": "0x150F09bFD98C3f5214B49f1D1973b4D19AaA1F51",
+  "token1": "0x83A384fca8508F1c530DEDf50451847D96aa885A",
+  "swapRouter": "0x9a7EFB306Ebcaa0f6f58Aa7c2181D6B461C765fD",
+  "modifyRouter": "0xa300a2010F49dA25bb8Be1505e655E9624502ef0",
   "poolKey": {
-    "currency0": "0x0000000000000000000000000000000000000000",
-    "currency1": "0x0000000000000000000000000000000000000000",
+    "currency0": "0x150F09bFD98C3f5214B49f1D1973b4D19AaA1F51",
+    "currency1": "0x83A384fca8508F1c530DEDf50451847D96aa885A",
     "fee": 8388608,
     "tickSpacing": 60,
-    "hooks": "0x0000000000000000000000000000000000000000"
-  },
-  "_note": "Fill these in with the DEPLOYMENT_SUMMARY block from `forge script script/Deploy.s.sol --rpc-url ... --broadcast` output. The frontend reads from this file."
+    "hooks": "0x1F85cA21EA2e3FfAC8e3214e5fe2F7B8CA0D2088"
+  }
 }
