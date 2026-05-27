@@ -10,6 +10,58 @@ Submission for the [OKX X Layer **"Hook the Future"** hackathon](https://web3.ok
 
 ---
 
+## 🛒 What this is — in one sentence
+
+**A fee-mode selector for AMM swaps.** That's it.
+
+In production, RouletteSwap is **one extra row added to any v4 swap UI** — a `Safe / Risky`
+toggle. Every other piece of the swap (token selection, amount, price impact,
+slippage, approval flow) stays exactly the same as a normal Uniswap swap:
+
+```
+Before                          After
+──────                          ─────
+[ 1.0 WETH → 2,847 USDC ]       [ 1.0 WETH → 2,847 USDC ]
+[ Fee: 30 bps ]                 [ Mode:  🛡️ Safe  |  🎰 Risky  ]   ← only new row
+[ Swap ]                        [ Fee: 30 bps (or 5 / 155 if Risky) ]
+                                [ Swap ]
+```
+
+That is the product. There is no jackpot, no governance, no token, no platform.
+Just per-swap risk election attached to a real liquidity pool.
+
+**The hackathon demo at `frontend/` includes scaffolding (mint test tokens, approve
+router, fixed token pair) that does not exist in a production deployment** — on
+mainnet, you'd bring your own WETH/USDC and the approve flow is identical to
+every other DEX. The only product surface is the Mode toggle.
+
+### Why this exists
+
+Today's AMM design implicitly assumes every swapper has the same risk preference.
+RouletteSwap drops that assumption:
+
+- **Risk-averse swappers** keep paying the flat 30 bps — nothing changes for them.
+- **Risk-tolerant swappers** opt into 83% chance of saving 25 bps · 17% chance of
+  paying 125 bps extra. Same expected cost, different shape.
+- **LPs** see zero impact on expected revenue (mathematically identical to a
+  flat-fee pool).
+
+It's a **strict Pareto improvement** — nobody is worse off, some people are
+strictly better off. That's rare in mechanism design and explains why this
+slot in the design space was empty.
+
+### Who actually uses Risky in production
+
+| Persona | Picks Risky? | Why |
+|---------|-------------|-----|
+| Institution / whale ($1M swap) | ❌ Never | A 17% chance of paying $15k extra is unacceptable variance. |
+| Active DeFi user / arber | ✅ Mostly | High swap count averages the variance to its EV. Slight UX win every block. |
+| Retail trader (a few swaps a week) | ✅ For fun | Low absolute stakes, real dopamine on a win. |
+| Tax-loss harvester | ✅ Strategically | Variance correlates with their gain/loss direction. |
+| First-time wallet user | ❌ | Default to Safe; same as normal Uniswap. |
+
+---
+
 ## ⚡ TL;DR
 
 | Mode | Probability | LP fee returned by Hook |
