@@ -38,23 +38,25 @@ export function SwapPanel({ risky }: { risky: boolean }) {
     abi: abis.RouletteHook,
     eventName: 'RouletteResult',
     enabled: !!address && !isUnconfigured,
+    poll: true,
+    pollingInterval: 2000,
     onLogs(logs) {
-      for (const log of logs) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const args = (log as any).args as {
-          swapper: string;
-          risky: boolean;
-          bust: boolean;
-          feePips: number | bigint;
-        };
-        if (args?.swapper?.toLowerCase() === address?.toLowerCase()) {
-          setResult({
-            risky: args.risky,
-            bust: args.bust,
-            feePips: typeof args.feePips === 'bigint' ? Number(args.feePips) : args.feePips,
-          });
-        }
-      }
+      // NB: `swapper` in the event is the PoolManager `sender` (i.e. the swap
+      // router), NOT the user's EOA. Filtering by address would never match.
+      // For the demo (single-user testnet), showing the latest result is fine.
+      const latest = logs[logs.length - 1];
+      if (!latest) return;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const args = (latest as any).args as {
+        risky: boolean;
+        bust: boolean;
+        feePips: number | bigint;
+      };
+      setResult({
+        risky: args.risky,
+        bust: args.bust,
+        feePips: typeof args.feePips === 'bigint' ? Number(args.feePips) : args.feePips,
+      });
     },
   });
 
