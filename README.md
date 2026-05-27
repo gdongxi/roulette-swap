@@ -6,7 +6,7 @@ A single Uniswap v4 Hook that lets swappers choose between **Safe** (flat 30 bps
 
 Submission for the [OKX X Layer **"Hook the Future"** hackathon](https://web3.okx.com/zh-hans/xlayer/build-x-hackathon/hook) · 2026-05-28.
 
-![RouletteSwap demo — Safe 30 bps → Survive 5 bps → Bust 155 bps, recorded against the live X Layer testnet deployment](./assets/demo.gif)
+![RouletteSwap demo — Safe → Bust → Survive → Survive → bilingual toggle. Four real swaps against the live X Layer testnet deployment, with the Beat the House scoreboard tracking net P&L in real time.](./assets/demo-v2.gif)
 
 ---
 
