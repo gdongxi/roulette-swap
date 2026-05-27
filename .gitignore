@@ -16,5 +16,11 @@ frontend/out/
 .env.*.local
 *.log
 
+# Local Claude tooling (third-party Superpowers skills, not part of the product)
+.claude/
+
+# Unused Next.js scaffolding
+frontend/src/app/fonts/
+
 # npm logs
 npm-debug.log*
