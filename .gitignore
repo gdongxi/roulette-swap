@@ -22,5 +22,8 @@ frontend/out/
 # Unused Next.js scaffolding
 frontend/src/app/fonts/
 
+# Ephemeral page (used once for avatar generation)
+frontend/public/avatar.html
+
 # npm logs
 npm-debug.log*

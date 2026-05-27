@@ -86,15 +86,15 @@ LP economics identical. Variance reallocated to opt-in swappers. Verified empiri
 
 ## 🔗 Live on X Layer Testnet
 
-> Fill in after running `forge script script/Deploy.s.sol --rpc-url https://testrpc.xlayer.tech --broadcast`.
-
-- Hook: `<address>` · [OKLink](https://www.oklink.com/xlayer-test/address/<address>)
-- PoolManager: `<address>`
-- Token0 (rUSD): `<address>`
-- Token1 (rETH): `<address>`
-- Demo: <local — `cd frontend && npm run dev`>
-- Project X: [@RouletteSwap](https://x.com/RouletteSwap)
-- Demo video: <link>
+- **Hook**: [`0x1F85cA21EA2e3FfAC8e3214e5fe2F7B8CA0D2088`](https://www.oklink.com/xlayer-test/address/0x1F85cA21EA2e3FfAC8e3214e5fe2F7B8CA0D2088)
+- **PoolManager**: `0x6E34252Bee3fb0D1A76A5504874C0c7A2d4b9A4a`
+- **Token0** (rUSD): `0x150F09bFD98C3f5214B49f1D1973b4D19AaA1F51`
+- **Token1** (rETH): `0x83A384fca8508F1c530DEDf50451847D96aa885A`
+- **SwapRouter**: `0x9a7EFB306Ebcaa0f6f58Aa7c2181D6B461C765fD`
+- **Chain id**: `1952` · **RPC**: `https://testrpc.xlayer.tech`
+- **Pool fee flag**: `8388608` (`DYNAMIC_FEE_FLAG`) · **Tick spacing**: `60`
+- **Project X**: [@RouletteSwap](https://x.com/RouletteSwap) · [launch thread](https://x.com/RouletteSwap/status/2059552002158522737)
+- **Demo**: [`assets/demo-v2.gif`](./assets/demo-v2.gif) (50 frames, recorded against the live deployment) · run locally: `cd frontend && npm run dev`
 
 ## 🏗 Architecture
 
