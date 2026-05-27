@@ -90,6 +90,33 @@ body {
   100% { background-position: 200% 0; }
 }
 
+/* Card flash: 2.5s halo + border tint, color set via --flash-color custom property.
+   Played on the wrapping element via animation: none → animation: cardFlash to re-trigger. */
+@keyframes cardFlash {
+  0%   { border-color: var(--border-strong); box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+  10%  {
+    border-color: var(--flash-color, var(--gold));
+    box-shadow:
+      0 0 0 2px var(--flash-color, var(--gold)),
+      0 0 40px 8px var(--flash-color, var(--gold));
+    transform: scale(1.012);
+  }
+  60%  {
+    border-color: var(--flash-color, var(--gold));
+    box-shadow:
+      0 0 0 1px var(--flash-color, var(--gold)),
+      0 0 24px 4px var(--flash-color, var(--gold));
+    transform: scale(1);
+  }
+  100% { border-color: var(--border-strong); box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+}
+
+@keyframes numberJump {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
 a { color: var(--safe); }
 button { font-family: inherit; }
 

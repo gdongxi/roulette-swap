@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSessionStats, type Outcome } from '@/lib/sessionStats';
 import { useT } from '@/lib/i18n';
 
@@ -10,11 +10,28 @@ const ICON: Record<Outcome, string> = {
   bust: '💀',
 };
 
+const FLASH_COLOR: Record<Outcome, string> = {
+  safe: '#6cf',
+  survive: '#6f6',
+  bust: '#f55',
+};
+
 export function ScoreBoard() {
   const t = useT();
   const { stats, reset } = useSessionStats();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  // Flash trigger — rebump on every successful swap.
+  const [flashKey, setFlashKey] = useState(0);
+  const prevTotal = useRef(stats.totalSwaps);
+  useEffect(() => {
+    if (stats.totalSwaps > prevTotal.current) setFlashKey((k) => k + 1);
+    prevTotal.current = stats.totalSwaps;
+  }, [stats.totalSwaps]);
+
+  const lastOutcome: Outcome | undefined = stats.history[stats.history.length - 1];
+  const flashColor = lastOutcome ? FLASH_COLOR[lastOutcome] : 'var(--gold)';
 
   // Avoid hydration mismatch: don't render numbers until after mount.
   if (!mounted || stats.totalSwaps === 0) {
@@ -52,6 +69,7 @@ export function ScoreBoard() {
 
   return (
     <div
+      key={flashKey}
       style={{
         padding: 14,
         background:
@@ -60,6 +78,10 @@ export function ScoreBoard() {
         borderRadius: 12,
         marginBottom: 14,
         backdropFilter: 'blur(10px)',
+        // CSS custom property consumed by the @keyframes
+        ['--flash-color' as string]: flashColor,
+        animation: flashKey > 0 ? 'cardFlash 2.5s ease-out' : undefined,
+        willChange: 'transform, box-shadow, border-color',
       }}
     >
       <div
@@ -110,7 +132,17 @@ export function ScoreBoard() {
         <div style={{ fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           {savedPips >= 0 ? t('sb_saved_label') : t('sb_lost_label')}
         </div>
-        <div style={{ fontSize: 26, fontWeight: 800, color: savedColor, margin: '4px 0' }}>
+        <div
+          key={`saved-${flashKey}`}
+          style={{
+            fontSize: 26,
+            fontWeight: 800,
+            color: savedColor,
+            margin: '4px 0',
+            display: 'inline-block',
+            animation: flashKey > 0 ? 'numberJump 600ms ease-out' : undefined,
+          }}
+        >
           {savedSign}
           {Math.abs(Number(savedBps))} bps
           <span style={{ fontSize: 14, marginLeft: 8, opacity: 0.8 }}>({savedSign}{Math.abs(Number(savedPct))}%)</span>
