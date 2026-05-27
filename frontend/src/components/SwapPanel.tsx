@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { parseEther } from 'viem';
-import { useAccount, useReadContract, useWriteContract, useWatchContractEvent } from 'wagmi';
+import { parseEther, decodeEventLog, type Log, type Abi } from 'viem';
+import { useAccount, useReadContract, useWriteContract, usePublicClient } from 'wagmi';
 import { addresses, abis, poolKey, isUnconfigured } from '@/lib/contracts';
 import { encodeHookData } from '@/lib/hookData';
 import { ResultModal, type Result } from './ResultModal';
@@ -18,6 +18,7 @@ export function SwapPanel({ risky }: { risky: boolean }) {
   // Defer connected-state reads until after hydration to avoid SSR mismatch.
   const address = mounted ? acc.address : undefined;
   const { writeContractAsync, isPending } = useWriteContract();
+  const publicClient = usePublicClient();
   const [amount, setAmount] = useState('1');
   const [zeroForOne, setZeroForOne] = useState(true);
   const [result, setResult] = useState<Result | null>(null);
@@ -38,32 +39,28 @@ export function SwapPanel({ risky }: { risky: boolean }) {
     query: { enabled: !!address && !isUnconfigured, refetchInterval: 4000 },
   });
 
-  useWatchContractEvent({
-    address: addresses.hook,
-    abi: abis.RouletteHook,
-    eventName: 'RouletteResult',
-    enabled: !!address && !isUnconfigured,
-    poll: true,
-    pollingInterval: 2000,
-    onLogs(logs) {
-      // NB: `swapper` in the event is the PoolManager `sender` (i.e. the swap
-      // router), NOT the user's EOA. Filtering by address would never match.
-      // For the demo (single-user testnet), showing the latest result is fine.
-      const latest = logs[logs.length - 1];
-      if (!latest) return;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const args = (latest as any).args as {
-        risky: boolean;
-        bust: boolean;
-        feePips: number | bigint;
-      };
-      setResult({
-        risky: args.risky,
-        bust: args.bust,
-        feePips: typeof args.feePips === 'bigint' ? Number(args.feePips) : args.feePips,
-      });
-    },
-  });
+  // Decode the RouletteResult log out of a swap receipt. Receipt-based
+  // extraction is far more reliable than event subscription on HTTP RPCs.
+  function tryExtractResult(logs: Log[]): Result | null {
+    const hookAbi = abis.RouletteHook as Abi;
+    for (const log of logs) {
+      if (log.address.toLowerCase() !== addresses.hook.toLowerCase()) continue;
+      try {
+        const decoded = decodeEventLog({ abi: hookAbi, data: log.data, topics: log.topics });
+        if (decoded.eventName !== 'RouletteResult') continue;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const a = decoded.args as any;
+        return {
+          risky: a.risky,
+          bust: a.bust,
+          feePips: typeof a.feePips === 'bigint' ? Number(a.feePips) : a.feePips,
+        };
+      } catch {
+        // not a hook event, skip
+      }
+    }
+    return null;
+  }
 
   async function mint() {
     if (!address) return;
@@ -108,11 +105,11 @@ export function SwapPanel({ risky }: { risky: boolean }) {
   }
 
   async function swap() {
-    if (!address) return;
+    if (!address || !publicClient) return;
     setError(null);
     try {
       const amt = parseEther(amount || '1');
-      await writeContractAsync({
+      const hash = await writeContractAsync({
         address: addresses.swapRouter,
         abi: abis.PoolSwapTest,
         functionName: 'swap',
@@ -120,13 +117,23 @@ export function SwapPanel({ risky }: { risky: boolean }) {
           poolKey,
           {
             zeroForOne,
-            amountSpecified: -amt, // exact-input
+            amountSpecified: -amt,
             sqrtPriceLimitX96: zeroForOne ? MIN_SQRT_PRICE_LIMIT : MAX_SQRT_PRICE_LIMIT,
           },
           { takeClaims: false, settleUsingBurn: false },
           encodeHookData(risky),
         ],
       });
+      // eslint-disable-next-line no-console
+      console.log('[RouletteSwap] tx hash:', hash);
+      const receipt = await publicClient.waitForTransactionReceipt({ hash });
+      // eslint-disable-next-line no-console
+      console.log('[RouletteSwap] receipt, logs:', receipt.logs.length);
+      const r = tryExtractResult(receipt.logs as Log[]);
+      // eslint-disable-next-line no-console
+      console.log('[RouletteSwap] extracted result:', r);
+      if (r) setResult(r);
+      else setError('Swap landed but no RouletteResult event found (check console)');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
